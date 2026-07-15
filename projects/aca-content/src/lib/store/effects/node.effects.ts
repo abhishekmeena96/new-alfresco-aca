@@ -55,7 +55,8 @@ import {
   NodeInformationAction,
   EngineeringApproveAction,
   ViewDocumentDetailsAction,
-  ChangeOwnerAction
+  ChangeOwnerAction,
+  StartWorkflowAction
 } from '@alfresco/aca-shared/store';
 import { ContentManagementService } from '../../services/content-management.service';
 import { EngineeringApprovalService } from '../../services/engineering-approval.service';
@@ -549,6 +550,35 @@ export class NodeEffects {
                 const node = selection?.file || (selection?.nodes?.length ? selection.nodes[0] : null);
                 if (node) {
                   this.contentService.changeOwner(node, action.configuration?.focusedElementOnCloseSelector);
+                }
+              });
+          }
+        })
+      ),
+    { dispatch: false }
+  );
+
+  // ── Custom ─────────────────────────────────────
+  // Workflow initiation effect — dispatches to
+  // ContentManagementService.startWorkflow() which
+  // opens the WorkflowDialogComponent.
+  // Pattern matches changeOwner$ effect above exactly:
+  //   ofType → check payload → call service method.
+  startWorkflow$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType<StartWorkflowAction>(NodeActionTypes.StartWorkflow),
+        map((action) => {
+          if (action.payload) {
+            this.contentService.startWorkflow(action.payload);
+          } else {
+            this.store
+              .select(getAppSelection)
+              .pipe(take(1))
+              .subscribe((selection) => {
+                const node = selection?.file || (selection?.nodes?.length ? selection.nodes[0] : null);
+                if (node) {
+                  this.contentService.startWorkflow(node);
                 }
               });
           }

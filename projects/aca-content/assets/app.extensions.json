@@ -1089,6 +1089,21 @@
         }
       },
       {
+        "id": "app.context.menu.start-workflow",
+        "title": "APP.ACTIONS.START_WORKFLOW",
+        "order": 1160,
+        "icon": "playlist_add_check",
+        "actions": {
+          "click": "START_WORKFLOW"
+        },
+        "rules": {
+          "visible": [
+            "app.selection.file",
+            "!app.navigation.isTrashcan"
+          ]
+        }
+      },
+      {
         "id": "app.context.menu.delete",
         "title": "APP.ACTIONS.DELETE",
         "order": 1200,

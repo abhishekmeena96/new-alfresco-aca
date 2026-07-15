@@ -1,0 +1,54 @@
+<h2 mat-dialog-title>
+  <!-- TODO: Replace with translate pipe: {{ 'WORKFLOW.DIALOG.TITLE' | translate }} -->
+  Start Workflow
+</h2>
+
+<mat-dialog-content>
+  <div class="adf-workflow-form">
+    <!-- TODO: Use MAT_LABEL translate: {{ 'FORM.REVIEWER_NAME' | translate }} -->
+    <app-people-chip-input
+      label="Reviewers"
+      placeholder="Search for reviewer..."
+      [maxItems]="0"
+      hintMessage="You can add multiple reviewers"
+      [selected]="reviewers"
+      (selectionChange)="onReviewersChange($event)"
+      data-automation-id="workflow-reviewers-input" />
+
+    <div
+      *ngIf="reviewerError"
+      class="adf-workflow-form-error"
+      data-automation-id="workflow-reviewer-error">
+      {{ reviewerError }}
+    </div>
+
+    <!-- TODO: Use MAT_LABEL translate: {{ 'FORM.APPROVER_NAME' | translate }} -->
+    <app-people-chip-input
+      label="Approver"
+      placeholder="Search for approver..."
+      [maxItems]="1"
+      hintMessage="Only one approver allowed"
+      [selected]="approver ? [approver] : []"
+      (selectionChange)="onApproverChange($event)"
+      data-automation-id="workflow-approver-input" />
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <!-- TODO: {{ 'DIALOG.CANCEL' | translate }} -->
+  <button
+    mat-stroked-button
+    data-automation-id="workflow-cancel-button"
+    (click)="onCancel()">
+    Cancel
+  </button>
+  <!-- TODO: {{ 'DIALOG.START' | translate }} -->
+  <button
+    mat-flat-button
+    color="primary"
+    data-automation-id="workflow-start-button"
+    [disabled]="!isValid"
+    (click)="onStart()">
+    Start
+  </button>
+</mat-dialog-actions>

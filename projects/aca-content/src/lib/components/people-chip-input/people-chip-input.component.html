@@ -1,0 +1,38 @@
+<mat-form-field appearance="outline" class="people-chip-form-field">
+  <mat-label>{{ label }}</mat-label>
+  <div class="chip-container">
+    <span
+      *ngFor="let person of selected"
+      class="person-chip">
+      <span class="person-chip-label">{{ person.firstName }} {{ person.lastName }}</span>
+      <button
+        type="button"
+        class="person-chip-remove"
+        (click)="remove(person)"
+        [attr.aria-label]="'Remove ' + person.firstName + ' ' + person.lastName">
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </span>
+    <input
+      type="text"
+      matInput
+      [formControl]="searchControl"
+      [matAutocomplete]="auto"
+      [placeholder]="placeholder"
+      class="people-search-input"
+      data-automation-id="people-chip-input" />
+  </div>
+  <mat-icon matSuffix>search</mat-icon>
+</mat-form-field>
+
+<mat-autocomplete
+  #auto="matAutocomplete"
+  (optionSelected)="onSelected($event)"
+  [displayWith]="displayFn">
+  <mat-option *ngFor="let person of filteredPeople$ | async" [value]="person">
+    {{ person.firstName }} {{ person.lastName }}
+    <span class="person-id">({{ person.id }})</span>
+  </mat-option>
+</mat-autocomplete>
+
+<div *ngIf="hintMessage" class="people-chip-hint">{{ hintMessage }}</div>

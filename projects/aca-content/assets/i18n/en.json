@@ -330,7 +330,8 @@
             "ADD_ASPECTS": "Add Aspects",
             "NODE_INFO": "Information",
             "ENGINEERING_APPROVE": "Engineering Approve",
-            "CHANGE_OWNER": "Change Owner"
+            "CHANGE_OWNER": "Change Owner",
+            "START_WORKFLOW": "Start Workflow"
         },
         "DIALOGS": {
             "CONFIRM_PURGE": {

@@ -59,6 +59,7 @@ import { NodeActionsService } from './node-actions.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NodeInformationComponent } from '../dialogs/node-details/node-information.component';
 import { ChangeOwnerDialogComponent } from '../dialogs/change-owner/change-owner.dialog';
+import { WorkflowDialogComponent } from '../components/workflow/workflow-dialog/workflow-dialog.component';
 
 interface RestoredNode {
   status: number;
@@ -212,6 +213,30 @@ export class ContentManagementService {
             this.notificationService.showError('APP.MESSAGES.ERRORS.CHANGE_OWNER_FAILED');
           }
         );
+      }
+    });
+  }
+
+  // ── Custom ─────────────────────────────────────
+  // Workflow initiation dialog — no ADF service covers
+  // this. Pattern matches changeOwner() above: service
+  // method opens a dialog and handles the result.
+  // Inspired by: openChangeOwnerDialog() structure
+  //   (MatDialogConfig + dialogRef.open + afterClosed).
+  startWorkflow(node?: any): void {
+    const dialogRef = this.dialogRef.open(WorkflowDialogComponent, {
+      width: '400px',
+      panelClass: 'adf-dialog-panel'
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        const reviewerNames = result.reviewers?.map((r: any) => `${r.firstName} ${r.lastName}`).join(', ') ?? '';
+        const approverName = result.approver ? `${result.approver.firstName} ${result.approver.lastName}` : 'none';
+        // eslint-disable-next-line no-console
+        console.log('[ContentManagementService] Workflow started for node:', node?.entry?.id,
+          '| Reviewers:', reviewerNames,
+          '| Approver:', approverName);
       }
     });
   }

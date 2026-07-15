@@ -53,6 +53,7 @@ export enum NodeActionTypes {
   EngineeringApprove = 'ENGINEERING_APPROVE',
   ViewDocumentDetails = 'VIEW_DOCUMENT_DETAILS',
   ChangeOwner = 'CHANGE_OWNER',
+  StartWorkflow = 'START_WORKFLOW',
 }
 
 export class SetSelectedNodesAction implements Action {
@@ -244,4 +245,10 @@ export class ChangeOwnerAction implements Action {
   readonly type = NodeActionTypes.ChangeOwner;
 
   constructor(public payload?: NodeEntry, public configuration?: any) {}
+}
+
+export class StartWorkflowAction implements Action {
+  readonly type = NodeActionTypes.StartWorkflow;
+
+  constructor(public payload?: NodeEntry) {}
 }
