@@ -6,7 +6,7 @@ module.exports = {
     target: BASE_URL,
     secure: false,
     pathRewrite: {
-      '^/alfresco/alfresco': ''
+      '^/alfresco/alfresco': '/alfresco'
     },
     changeOrigin: true,
     onProxyReq: (request) => {
