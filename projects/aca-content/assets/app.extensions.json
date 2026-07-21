@@ -915,6 +915,27 @@
           ]
         }
       },
+
+
+      {
+        "comment": "by abhishek",
+        "id": "app.context.menu.dd_document.details",
+        "title": "APP.ACTIONS.DD_DOCUMENT_DETAILS",
+        "icon": "description",
+        "order": 311,
+        "actions": {
+          "click": "DD_DOCUMENT_DETAILS"
+        },
+        "rules": {
+          "visible": [
+            "app.selection.file",
+            "!app.navigation.isTrashcan"
+          ]
+        }
+      },
+
+
+
       {
         "id": "app.create.separator.1",
         "type": "separator",
@@ -2580,7 +2601,7 @@
         ]
       }
     ],
-"documentList": {
+    "documentList": {
       "files": [
         {
           "id": "app.files.thumbnail",
@@ -3224,6 +3245,64 @@
           }
         }
       ]
+    },  
+  
+  
+  
+
+
+
+
+    "documentDetails": {
+        "toolbar": [
+          {
+          "id": "app.documentDetails.favorite.add",
+          "icon": "star_border",
+          "title": "APP.ACTIONS.FAVORITE",
+          "actions": { "click": "ADD_FAVORITE" },
+          "rules": { "visible": ["app.selection.notEmpty", "app.selection.canAddFavorite"] }
+        },
+        {
+          "id": "app.documentDetails.favorite.remove",
+          "icon": "star",
+          "title": "APP.ACTIONS.REMOVE_FAVORITE",
+          "actions": { "click": "REMOVE_FAVORITE" },
+          "rules": { "visible": ["app.selection.notEmpty", "app.selection.canRemoveFavorite"] }
+        },
+        {
+          "id": "app.documentDetails.like",
+          "icon": "thumb_up",
+          "title": "APP.ACTIONS.LIKE",
+          "type": "button",
+          "data": { "buttonType": "icon-button" }
+        },
+        {
+          "id": "app.documentDetails.share",
+          "type": "custom",
+          "component": "app.shared-link.toggleSharedLink",
+          "data": { "iconButton": true },
+          "rules": { "visible": ["app.selection.file", "canToggleSharedLink"] }
+        },
+        {
+          "id": "app.documentDetails.fullscreen",
+          "icon": "fullscreen",
+          "title": "APP.ACTIONS.FULLSCREEN",
+          "actions": { "click": "FULLSCREEN_VIEWER" },
+          "rules": { "visible": ["app.selection.file"] }
+        },
+        {
+          "id": "app.documentDetails.download",
+          "icon": "get_app",
+          "title": "APP.ACTIONS.DOWNLOAD",
+          "actions": { "click": "DOWNLOAD_NODES" },
+          "rules": { "visible": ["app.selection.file"] }
+        }
+      ]
     }
-  }
 }
+}
+
+
+
+
+

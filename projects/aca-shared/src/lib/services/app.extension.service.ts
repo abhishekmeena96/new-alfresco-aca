@@ -104,6 +104,13 @@ export class AppExtensionService implements RuleContext {
   private readonly _bulkActions = new BehaviorSubject<Array<ContentActionRef>>([]);
   private readonly _userProfileSections = new BehaviorSubject<Array<UserProfileSection>>([]);
 
+
+
+  // by me`
+private readonly _documentDetailsActions = new BehaviorSubject<Array<ContentActionRef>>([]);
+
+
+
   documentListPresets: {
     libraries: Array<DocumentListPresetRef>;
     favoriteLibraries: Array<DocumentListPresetRef>;
@@ -174,6 +181,10 @@ export class AppExtensionService implements RuleContext {
     this._filesDocumentListPreset.next(this.getDocumentListPreset(config, 'files'));
     this._customMetadataPanels.next(this.loader.getElements<ContentActionRef>(config, 'features.customMetadataPanels'));
     this._bulkActions.next(this.loader.getElements<ContentActionRef>(config, 'features.bulk-actions'));
+   
+    //by abhishek
+    this._documentDetailsActions.next(this.loader.getContentActions(config, 'features.documentDetails.toolbar'));
+
 
     this.navbar = this.loadNavBar(config);
     this.sidebarTabs = this.loader.getElements<SidebarTabRef>(config, 'features.sidebar.tabs');
@@ -368,6 +379,7 @@ export class AppExtensionService implements RuleContext {
 
   updateSidebarActions() {
     this._sidebarActions.next(this.loader.getContentActions(this.config, 'features.sidebar.toolbar'));
+    this._documentDetailsActions.next(this.loader.getContentActions(this.config, 'features.documentDetails.toolbar'));
   }
 
   getCreateActions(): Observable<Array<ContentActionRef>> {
@@ -433,6 +445,17 @@ export class AppExtensionService implements RuleContext {
   getAllowedSidebarActions(): Observable<Array<ContentActionRef>> {
     return this._sidebarActions.pipe(map((sidebarActions) => this.getAllowedActions(sidebarActions)));
   }
+
+
+
+  /// by abhishek
+
+  getAllowedDocumentDetailsActions(): Observable<Array<ContentActionRef>> {
+  return this._documentDetailsActions.pipe(map((actions) => this.getAllowedActions(actions)));
+}
+
+
+
 
   getAllowedToolbarActions(): Observable<Array<ContentActionRef>> {
     return this._toolbarActions.pipe(map((toolbarActions) => this.getAllowedActions(toolbarActions)));

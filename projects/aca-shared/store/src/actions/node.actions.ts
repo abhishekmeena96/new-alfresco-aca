@@ -54,6 +54,8 @@ export enum NodeActionTypes {
   ViewDocumentDetails = 'VIEW_DOCUMENT_DETAILS',
   ChangeOwner = 'CHANGE_OWNER',
   StartWorkflow = 'START_WORKFLOW',
+
+  DdDocumentDetails = 'DD_DOCUMENT_DETAILS'
 }
 
 export class SetSelectedNodesAction implements Action {
@@ -249,6 +251,15 @@ export class ChangeOwnerAction implements Action {
 
 export class StartWorkflowAction implements Action {
   readonly type = NodeActionTypes.StartWorkflow;
+
+  constructor(public payload?: NodeEntry) {}
+}
+
+
+
+
+export class DdDocumentDetailsAction implements Action {
+  readonly type = NodeActionTypes.DdDocumentDetails;
 
   constructor(public payload?: NodeEntry) {}
 }

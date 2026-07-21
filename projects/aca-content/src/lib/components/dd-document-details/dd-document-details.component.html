@@ -1,0 +1,81 @@
+<aca-page-layout [hasError]="hasError">
+  <div class="aca-page-layout-header">
+    <div class="app-doc-details__breadcrumb-row">
+      <adf-breadcrumb
+        [root]="'APP.BROWSE.PERSONAL.TITLE'"
+        [folderNode]="node"
+        (navigate)="onBreadcrumbNavigate($event)">
+      </adf-breadcrumb>
+    </div>
+    <div class="app-doc-details__top">
+      <div class="app-doc-details__left">
+        <img class="app-doc-details__icon" [src]="nodeIcon" alt="" />
+        <div class="app-doc-details__text">
+          <div class="app-doc-details__title">
+            <span class="app-doc-details__name">{{ node?.name }}</span>
+            <span class="app-doc-details__version" *ngIf="node?.properties?.['cm:versionLabel']">
+              {{ node?.properties['cm:versionLabel'] }}
+            </span>
+          </div>
+          <div class="app-doc-details__meta">
+            <span>Modified by <strong>{{ node.modifiedByUser?.displayName || node.modifiedByUser?.id }}</strong> on {{ node.modifiedAt | date:'medium' }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="app-doc-details__actions">
+        <aca-toolbar [items]="documentDetailsActions"></aca-toolbar>
+      </div>
+    </div>
+  </div>
+
+  <div class="aca-page-layout-error">
+    <aca-generic-error [text]="errorTranslationKey"></aca-generic-error>
+  </div>
+
+  <div class="aca-page-layout-content" *ngIf="!isLoading; else loading">
+    <div class="document-details-layout">
+      <div class="details-left-panel">
+        <div class="previewer-card">
+          <app-preview *ngIf="node" [inputNodeId]="nodeId" [inputOverlayMode]="false"></app-preview>
+        </div>
+        <div class="comments-card">
+          <h2 class="section-title">Comments</h2>
+          <app-comments-tab [node]="node"></app-comments-tab>
+        </div>
+      </div>
+
+      <div class="details-right-panel">
+        <div class="widget-card">
+          <h3 class="widget-title" (click)="toggleActions()">
+            <span>Document Actions</span>
+            <mat-icon class="widget-chevron">{{ actionsExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </h3>
+          <div class="widget-content actions-list" *ngIf="actionsExpanded">
+            <button mat-button class="action-item-btn"><mat-icon>open_in_new</mat-icon> View In Browser</button>
+            <button mat-button class="action-item-btn"><mat-icon>edit</mat-icon> Edit Offline</button>
+            <button mat-button class="action-item-btn"><mat-icon>cloud_upload</mat-icon> Upload New Version</button>
+            <button mat-button class="action-item-btn"><mat-icon>edit_note</mat-icon> Edit Properties</button>
+            <button mat-button class="action-item-btn"><mat-icon>drive_file_move</mat-icon> Move to...</button>
+            <button mat-button class="action-item-btn"><mat-icon>content_copy</mat-icon> Copy to...</button>
+            <button mat-button class="action-item-btn"><mat-icon>delete</mat-icon> Delete Document</button>
+            <button mat-button class="action-item-btn"><mat-icon>supervisor_account</mat-icon> Manage Permissions</button>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <h3 class="widget-title" (click)="toggleProperties()">
+            <span>Properties</span>
+            <mat-icon class="widget-chevron">{{ propertiesExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </h3>
+          <div class="widget-content properties-widget" *ngIf="propertiesExpanded">
+            <app-metadata-tab [node]="node"></app-metadata-tab>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  </ng-template>
+</aca-page-layout>

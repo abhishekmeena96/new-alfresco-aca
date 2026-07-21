@@ -56,7 +56,8 @@ import {
   EngineeringApproveAction,
   ViewDocumentDetailsAction,
   ChangeOwnerAction,
-  StartWorkflowAction
+  StartWorkflowAction,
+  DdDocumentDetailsAction
 } from '@alfresco/aca-shared/store';
 import { ContentManagementService } from '../../services/content-management.service';
 import { EngineeringApprovalService } from '../../services/engineering-approval.service';
@@ -586,4 +587,38 @@ export class NodeEffects {
       ),
     { dispatch: false }
   );
+
+
+
+ddDocumentDetails$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType<DdDocumentDetailsAction>(NodeActionTypes.DdDocumentDetails),
+        map((action) => {
+          if (action?.payload) {
+            this.store.dispatch(new NavigateUrlAction(['dd-document-details', action.payload.entry.id].join('/')));
+          } else {
+            this.store
+              .select(getAppSelection)
+              .pipe(take(1))
+              .subscribe((selection) => {
+                if (selection && !selection.isEmpty) {
+                  this.store.dispatch(new NavigateUrlAction(['dd-document-details', selection.last.entry.id].join('/')));
+                }
+              });
+          }
+        })
+      ),
+    { dispatch: false }
+  );
+
+
+
+
+
+
+
 }
+
+
+

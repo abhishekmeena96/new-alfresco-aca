@@ -1,0 +1,358 @@
+app-dd-document-details {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  .aca-page-layout {
+    overflow: hidden;
+    row-gap: 8px;
+  }
+
+  .aca-page-layout-content {
+    flex: 1 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+  }
+
+  .aca-page-layout-header {
+    flex-direction: column;
+    align-items: start !important;
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    padding: 6px 32px 0;
+  }
+}
+
+.app-doc-details__breadcrumb-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 2px -12px;
+  padding: 10px 28px;
+}
+
+.document-details-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 24px;
+  gap: 24px;
+  align-items: flex-start;
+
+  .details-left-panel {
+    flex: 7;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+
+    .previewer-card {
+      background-color: #ffffff;
+      border: 1px solid var(--theme-border-color, #e0e0e0);
+      border-radius: 6px;
+      box-shadow: none;
+      height: 600px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      app-preview,
+      .app-preview {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+
+        .adf-alfresco-viewer {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          background-color: #525659;
+          padding-bottom: 8px;
+
+          .adf-viewer {
+            position: relative !important;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+
+            .adf-viewer__content {
+              flex: 1;
+              position: relative;
+              min-height: 0;
+            }
+          }
+        }
+      }
+    }
+
+    .comments-card {
+      background-color: var(--theme-card-background-color, #ffffff);
+      border: 1px solid var(--theme-border-color, #e0e0e0);
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+
+      .section-title {
+        margin-top: 0;
+        margin-bottom: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--theme-border-color, #e0e0e0);
+        padding-bottom: 8px;
+      }
+    }
+  }
+
+  .details-right-panel {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 320px;
+
+    .widget-card {
+      background-color: var(--theme-card-background-color, #ffffff);
+      border: 1px solid var(--theme-border-color, #e0e0e0);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+      .widget-title {
+        margin: 0;
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        background-color: var(--theme-primary-color-light, #e3f2fd);
+        color: var(--theme-primary-color-dark, #0d47a1);
+        border-bottom: 1px solid var(--theme-primary-color, #1976d2);
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        user-select: none;
+      }
+
+      .widget-chevron {
+        font-size: 20px;
+        height: 20px;
+        width: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+        color: inherit;
+      }
+
+      .widget-content {
+        padding: 16px;
+
+        &.actions-list {
+          padding: 8px 0;
+          display: flex;
+          flex-direction: column;
+
+          .action-item-btn {
+            justify-content: flex-start;
+            text-align: left;
+            padding: 10px 24px;
+            height: auto;
+            border-radius: 0;
+          }
+        }
+
+        &.properties-widget {
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+        }
+      }
+    }
+  }
+}
+
+.app-doc-details__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.app-doc-details__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 260px;
+}
+
+.app-doc-details__icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+  margin-top: 2px;
+}
+
+.app-doc-details__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.app-doc-details__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-doc-details__name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--theme-primary-color-dark, #0d47a1);
+  word-break: break-word;
+}
+
+.app-doc-details__version {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  background: var(--theme-primary-color, #1976d2);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.app-doc-details__meta {
+  font-size: 13px;
+  color: var(--theme-secondary-text-color, rgba(0, 0, 0, 0.6));
+}
+
+.app-doc-details__actions {
+  flex-shrink: 0;
+
+  ::ng-deep .aca-toolbar {
+    background: transparent;
+    min-height: unset;
+    padding: 0;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-doc-details__top {
+    flex-direction: column;
+  }
+
+  .app-doc-details__actions {
+    align-self: flex-end;
+  }
+}
+
+app-dd-document-details .aca-content-header-button {
+  display: none !important;
+}
+
+app-dd-document-details .aca-content-header {
+  height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+app-dd-document-details .app-preview {
+  .adf-viewer-toolbar-actions {
+    display: none !important;
+  }
+
+  .adf-viewer .adf-viewer-toolbar {
+    display: none !important;
+  }
+}
+
+app-dd-document-details .adf-viewer-pdf-viewer,
+app-dd-document-details .adf-pdf-viewer__content,
+app-dd-document-details .adf-viewer-render-layout-content,
+app-dd-document-details .adf-viewer-layout,
+app-dd-document-details .adf-viewer-sidebars {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent !important;
+
+  &::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+  }
+
+  &::-webkit-scrollbar:horizontal {
+    height: 6px !important;
+  }
+
+  &::-webkit-scrollbar:vertical {
+    width: 6px !important;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25) !important;
+    border-radius: 3px !important;
+  }
+
+  &::-webkit-scrollbar-thumb:horizontal {
+    background: rgba(0, 0, 0, 0.25) !important;
+    border-radius: 3px !important;
+  }
+
+  &::-webkit-scrollbar-thumb:vertical {
+    background: rgba(0, 0, 0, 0.25) !important;
+    border-radius: 3px !important;
+  }
+
+  &::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+}
+
+app-dd-document-details .adf-pdf-viewer__toolbar.app-toolbar-moved,
+app-dd-document-details .adf-image-viewer__toolbar.app-toolbar-moved {
+  position: relative !important;
+  width: 100% !important;
+  top: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+  // box-shadow: none !important;
+  // border: 1px solid var(--theme-border-color, #e0e0e0);
+  // border-radius: 6px;
+  background-color: var(--theme-card-background-color, #ffffff);
+      border: 1px solid var(--theme-border-color, #e0e0e0);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+app-dd-document-details .adf-pdf-viewer__toolbar.app-toolbar-moved .mat-toolbar,
+app-dd-document-details .adf-image-viewer__toolbar.app-toolbar-moved .mat-toolbar {
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+}

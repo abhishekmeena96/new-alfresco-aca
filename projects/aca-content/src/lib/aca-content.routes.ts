@@ -46,6 +46,7 @@ import { SavedSearchesSmartListComponent } from './components/search/search-save
 import { LibraryListComponent } from './components/library-list/library-list.component';
 import { RepositoryViewComponent } from './components/repository-view/repository-view.component';
 import { MyHomeComponent } from './components/my-home/my-home.component';
+import { DdDocumentDetailsComponent } from './components/dd-document-details/dd-document-details.component';
 
 
 export const CONTENT_ROUTES: ExtensionRoute[] = [
@@ -61,6 +62,21 @@ export const CONTENT_ROUTES: ExtensionRoute[] = [
       }
     ]
   },
+
+
+
+    {
+        path: 'dd-document-details/:nodeId',
+        component: DdDocumentDetailsComponent,
+        canActivate: [AuthGuard],
+        data: {
+          title: 'Document Details',
+          navigateBackAsClose: true,
+          overlayMode: false
+        }
+      },
+
+
   {
     path: 'view',
     component: ShellLayoutComponent,
